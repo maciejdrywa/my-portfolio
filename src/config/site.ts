@@ -14,8 +14,11 @@ export interface SiteConfig {
   };
   /** Path of the CV file inside `public/`, e.g. "/cv/maciej-drywa.pdf". */
   cvPath?: string;
-  /** Path of the profile photo inside `public/`, e.g. "/images/maciej-drywa.jpg". */
-  photoPath?: string;
+  /**
+   * Transparent-background portrait inside `public/`. `width` and `height` are
+   * the file's real pixel size, so next/image keeps its natural proportions.
+   */
+  photo?: { src: string; width: number; height: number };
 }
 
 export const siteConfig: SiteConfig = {
@@ -27,5 +30,7 @@ export const siteConfig: SiteConfig = {
     youtube: undefined,
   },
   cvPath: "/cv/maciej-drywa.pdf",
-  photoPath: undefined,
+  photo: { src: "/images/maciej-drywa.webp", width: 4082, height: 6123 },
 };
+
+export default siteConfig;

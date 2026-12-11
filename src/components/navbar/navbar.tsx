@@ -2,7 +2,7 @@ import { Download } from "lucide-react";
 import Link from "next/link";
 
 import { navbarMessages, sectionLinks } from "@/config/navigation";
-import { siteConfig } from "@/config/site";
+import siteConfig from "@/config/site";
 import { cn } from "@/lib/utils";
 
 import { ContactIcon } from "./contact-icon";

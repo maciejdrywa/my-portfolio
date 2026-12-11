@@ -1,5 +1,5 @@
 import { heroContent } from "@/config/hero";
-import { siteConfig } from "@/config/site";
+import siteConfig from "@/config/site";
 
 import { HeroHeading } from "./hero-heading";
 import { ProfilePhoto } from "./profile-photo";
@@ -18,14 +18,14 @@ export function Hero() {
   return (
     <section id="about" className="py-16 md:py-24 lg:py-28">
       {/* Same container and gutters as the navbar. */}
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-5 md:flex-row md:items-center md:gap-12 md:px-8 lg:gap-16">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-5 md:px-8 lg:flex-row lg:items-center lg:gap-12 xl:gap-16">
         <ProfilePhoto
-          src={siteConfig.photoPath}
+          photo={siteConfig.photo}
           alt={content.photoAlt}
           initials={getInitials(siteConfig.name)}
         />
 
-        <div className="w-full min-w-0 md:w-auto md:flex-1">
+        <div className="w-full min-w-0 lg:w-auto lg:flex-1">
           <HeroHeading
             before={content.headingBefore}
             words={content.headingWords}
