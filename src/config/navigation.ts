@@ -1,14 +1,12 @@
-import type { Locale } from "./locales";
-
 export interface SectionLink {
   id: string;
   /** In-page anchor of the target section. */
   href: `#${string}`;
-  label: Record<Locale, string>;
+  label: string;
 }
 
 export const sectionLinks: readonly SectionLink[] = [
-  { id: "about", href: "#about", label: { en: "About me", pl: "O mnie" } },
+  { id: "about", href: "#about", label: "About me" },
 ];
 
 export interface NavbarMessages {
@@ -26,33 +24,17 @@ export interface NavbarMessages {
   toggleTheme: string;
 }
 
-export const navbarMessages: Record<Locale, NavbarMessages> = {
-  en: {
-    homeLabel: "Maciej Drywa, go to top of page",
-    navLabel: "Main navigation",
-    contactLabel: "Contact and profiles",
-    cv: "CV",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
-    menuTitle: "Menu",
-    email: "Email",
-    github: "GitHub",
-    linkedin: "LinkedIn",
-    youtube: "YouTube",
-    toggleTheme: "Toggle light/dark theme",
-  },
-  pl: {
-    homeLabel: "Maciej Drywa, przejdź na początek strony",
-    navLabel: "Nawigacja główna",
-    contactLabel: "Kontakt i profile",
-    cv: "CV",
-    openMenu: "Otwórz menu",
-    closeMenu: "Zamknij menu",
-    menuTitle: "Menu",
-    email: "Email",
-    github: "GitHub",
-    linkedin: "LinkedIn",
-    youtube: "YouTube",
-    toggleTheme: "Przełącz motyw jasny/ciemny",
-  },
+export const navbarMessages: NavbarMessages = {
+  homeLabel: "Maciej Drywa, go to top of page",
+  navLabel: "Main navigation",
+  contactLabel: "Contact and profiles",
+  cv: "CV",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  menuTitle: "Menu",
+  email: "Email",
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  youtube: "YouTube",
+  toggleTheme: "Toggle light/dark theme",
 };

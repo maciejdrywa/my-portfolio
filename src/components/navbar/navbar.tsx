@@ -1,7 +1,6 @@
 import { Download } from "lucide-react";
 import Link from "next/link";
 
-import { defaultLocale, type Locale } from "@/config/locales";
 import { navbarMessages, sectionLinks } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -19,14 +18,14 @@ const iconLinkClass = cn(
   "size-10 justify-center rounded-md",
 );
 
-export function Navbar({ locale = defaultLocale }: { locale?: Locale }) {
-  const messages = navbarMessages[locale];
+export function Navbar() {
+  const messages = navbarMessages;
   const contactLinks = getContactLinks(siteConfig, messages);
   const cvPath = siteConfig.cvPath;
   const sections = sectionLinks.map((link) => ({
     id: link.id,
     href: link.href,
-    label: link.label[locale],
+    label: link.label,
   }));
 
   return (

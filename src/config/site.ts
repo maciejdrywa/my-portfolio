@@ -14,6 +14,8 @@ export interface SiteConfig {
   };
   /** Path of the CV file inside `public/`, e.g. "/cv/maciej-drywa.pdf". */
   cvPath?: string;
+  /** Path of the profile photo inside `public/`, e.g. "/images/maciej-drywa.jpg". */
+  photoPath?: string;
 }
 
 export const siteConfig: SiteConfig = {
@@ -25,4 +27,5 @@ export const siteConfig: SiteConfig = {
     youtube: undefined,
   },
   cvPath: "/cv/maciej-drywa.pdf",
+  photoPath: undefined,
 };
