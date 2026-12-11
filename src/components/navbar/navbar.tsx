@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { ContactIcon } from "./contact-icon";
 import { getContactLinks } from "./contact-links";
 import { MobileNav } from "./mobile-nav";
+import { ThemeToggle } from "./theme-toggle";
 
 export const navLinkClass =
   "inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -27,7 +28,6 @@ export function Navbar({ locale = defaultLocale }: { locale?: Locale }) {
     href: link.href,
     label: link.label[locale],
   }));
-  const hasContact = contactLinks.length > 0 || Boolean(cvPath);
 
   return (
     <header className="border-b border-border">
@@ -55,56 +55,60 @@ export function Navbar({ locale = defaultLocale }: { locale?: Locale }) {
           </ul>
         </nav>
 
-        {hasContact && (
-          <ul
-            aria-label={messages.contactLabel}
-            className="hidden items-center gap-1 justify-self-end md:flex"
-          >
-            {contactLinks.map((link) => (
-              <li key={link.id}>
+        <ul
+          aria-label={messages.contactLabel}
+          className="hidden items-center gap-1 justify-self-end md:flex"
+        >
+          {contactLinks.map((link) => (
+            <li key={link.id}>
+              <a
+                href={link.href}
+                aria-label={link.label}
+                title={link.label}
+                className={iconLinkClass}
+                {...(link.external && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
+              >
+                <ContactIcon id={link.id} className="size-[18px]" />
+              </a>
+            </li>
+          ))}
+          {cvPath && (
+            <>
+              {contactLinks.length > 0 && (
+                <li aria-hidden="true" className="mx-3 h-5 w-px bg-border" />
+              )}
+              <li>
                 <a
-                  href={link.href}
-                  aria-label={link.label}
-                  title={link.label}
-                  className={iconLinkClass}
-                  {...(link.external && {
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                  })}
+                  href={cvPath}
+                  download
+                  className={cn(
+                    navLinkClass,
+                    "min-h-10 rounded-sm px-1 font-mono text-xs tracking-wider uppercase",
+                  )}
                 >
-                  <ContactIcon id={link.id} className="size-[18px]" />
+                  {messages.cv}
+                  <Download aria-hidden="true" className="size-[18px]" />
                 </a>
               </li>
-            ))}
-            {cvPath && (
-              <>
-                {contactLinks.length > 0 && (
-                  <li aria-hidden="true" className="mx-3 h-5 w-px bg-border" />
-                )}
-                <li>
-                  <a
-                    href={cvPath}
-                    download
-                    className={cn(
-                      navLinkClass,
-                      "min-h-10 rounded-sm px-1 font-mono text-xs tracking-wider uppercase",
-                    )}
-                  >
-                    {messages.cv}
-                    <Download aria-hidden="true" className="size-[18px]" />
-                  </a>
-                </li>
-              </>
-            )}
-          </ul>
-        )}
+            </>
+          )}
+          <li className={contactLinks.length > 0 || cvPath ? "ml-2" : undefined}>
+            <ThemeToggle label={messages.toggleTheme} />
+          </li>
+        </ul>
 
-        <MobileNav
-          sections={sections}
-          contactLinks={contactLinks}
-          cvPath={cvPath}
-          messages={messages}
-        />
+        <div className="flex items-center gap-1 justify-self-end md:hidden">
+          <ThemeToggle label={messages.toggleTheme} />
+          <MobileNav
+            sections={sections}
+            contactLinks={contactLinks}
+            cvPath={cvPath}
+            messages={messages}
+          />
+        </div>
       </div>
     </header>
   );

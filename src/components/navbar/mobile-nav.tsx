@@ -39,7 +39,7 @@ export function MobileNav({
       <Dialog.Trigger
         aria-label={messages.openMenu}
         className={cn(
-          "inline-flex size-11 items-center justify-center justify-self-end rounded-md text-foreground md:hidden",
+          "inline-flex size-11 items-center justify-center rounded-md text-foreground",
           focusRing,
         )}
       >

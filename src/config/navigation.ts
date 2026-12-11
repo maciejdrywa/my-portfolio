@@ -23,6 +23,7 @@ export interface NavbarMessages {
   github: string;
   linkedin: string;
   youtube: string;
+  toggleTheme: string;
 }
 
 export const navbarMessages: Record<Locale, NavbarMessages> = {
@@ -38,6 +39,7 @@ export const navbarMessages: Record<Locale, NavbarMessages> = {
     github: "GitHub",
     linkedin: "LinkedIn",
     youtube: "YouTube",
+    toggleTheme: "Toggle light/dark theme",
   },
   pl: {
     homeLabel: "Maciej Drywa, przejdź na początek strony",
@@ -51,5 +53,6 @@ export const navbarMessages: Record<Locale, NavbarMessages> = {
     github: "GitHub",
     linkedin: "LinkedIn",
     youtube: "YouTube",
+    toggleTheme: "Przełącz motyw jasny/ciemny",
   },
 };
