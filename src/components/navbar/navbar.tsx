@@ -29,7 +29,7 @@ export function Navbar() {
   }));
 
   return (
-    <header className="border-b border-border">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
       <div className="mx-auto grid h-16 w-full max-w-6xl grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] md:px-8">
         <Link
           href="/"

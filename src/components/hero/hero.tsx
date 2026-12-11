@@ -16,7 +16,7 @@ export function Hero() {
   const content = heroContent;
 
   return (
-    <section id="about" className="py-16 md:py-24 lg:py-28">
+    <section className="flex min-h-[calc(100svh)] items-center">
       {/* Same container and gutters as the navbar. */}
       <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-5 md:px-8 lg:flex-row lg:items-center lg:gap-12 xl:gap-16">
         <ProfilePhoto
