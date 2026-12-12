@@ -13,6 +13,8 @@ export interface Social {
 export interface SiteData {
     // Portfolio user name
     name: string;
+    // Canonical production origin, without a trailing slash
+    url: string;
     // Contact email
     email?: string;
     // User social accounts links
@@ -27,6 +29,7 @@ export interface SiteData {
 
 export const siteData: SiteData = {
     name: "Maciej Drywa",
+    url: "https://maciejdrywa.com",
     email: "mac.drywa@gmail.com",
     socials: [
         {id: "github", href: "https://github.com/maciejdrywa", icon: GithubIcon},

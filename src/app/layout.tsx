@@ -21,8 +21,17 @@ export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
 
   return {
+    metadataBase: new URL(siteData.url),
     title: siteData.name,
     description: dict.metadata.description,
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      url: "/",
+      siteName: siteData.name,
+      title: siteData.name,
+      description: dict.metadata.description,
+    },
   };
 }
 
