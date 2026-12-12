@@ -34,5 +34,15 @@
 			"I'm a third-year Computer Science student at Gdańsk University of Technology, based in Gdańsk, Poland.",
 			"I build web and mobile applications and explore how AI and machine learning can turn ideas into useful products."
 		]
+	},
+	"about": {
+		"technologiesLabel": "Technologies I work with",
+		"intro": [
+			"I'm Maciej Drywa. Alongside my studies, I've learned most of what I know about software by building it: my own side projects, team projects and hackathons. What I enjoy most is taking a rough idea and carrying it end to end, from the data model and API to the screen someone actually uses.",
+			"I work across the stack. On the frontend I mostly use TypeScript, React and Next.js, with React Native when the same idea needs to live on a phone. On the backend I write TypeScript, Python code and now I'm learning Spring."
+		],
+		"outro": [
+			"Next, I want to grow as a software engineer who combines full-stack development with AI features implementation. I'd like to build products of my own, and software that is genuinely useful to the people using it."
+		]
 	}
 }

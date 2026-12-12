@@ -10,7 +10,7 @@ export default async function Hero() {
 	const { prefix, roles, portraitAlt, paragraphs } = (await getDictionary()).hero;
 
 	return (
-		<section className="flex min-h-svh items-center">
+		<section id="hero" className="flex min-h-svh items-center">
 			<div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-5 md:px-8 lg:flex-row lg:items-center lg:gap-12 xl:gap-16">
 				{photo && (
 					<div className="w-[clamp(180px,60vw,260px)] shrink-0 self-center md:w-60 lg:w-[280px] lg:self-auto xl:w-[320px]">

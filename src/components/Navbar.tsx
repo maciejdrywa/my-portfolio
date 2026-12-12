@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Download, Mail } from "lucide-react";
 import siteData from "@/data/site";
 import { sectionsLinks } from "@/data/navigation";
@@ -21,12 +20,12 @@ export default async function Navbar() {
 	return (
 		<header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
 			<div className="mx-auto grid h-16 w-full max-w-6xl grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] md:px-8">
-				<Link
-					href="/"
+				<a
+					href="#hero"
 					className={`justify-self-start rounded-sm font-semibold tracking-tight text-foreground ${focusRing}`}
 				>
 					{siteData.name}
-				</Link>
+				</a>
 
 				<nav aria-label={t.mainNavigation} className="hidden md:block">
 					<ul className="flex items-center gap-8">
