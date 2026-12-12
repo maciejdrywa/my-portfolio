@@ -14,7 +14,8 @@
 		"toggleTheme": "Toggle light/dark theme"
 	},
 	"sections": {
-		"about": "About me"
+		"about": "About me",
+		"projects": "Projects"
 	},
 	"socials": {
 		"github": "GitHub",
@@ -44,5 +45,47 @@
 		"outro": [
 			"Next, I want to grow as a software engineer who combines full-stack development with AI features implementation. I'd like to build products of my own, and software that is genuinely useful to the people using it."
 		]
-	}
+	},
+    "projects": {
+        "title": "Projects",
+        "description": "A selection of my work in software engineering, application development and artificial intelligence.",
+        "kinds": {
+            "personal": "Personal project",
+            "team": "Team project",
+            "hackathon": "Hackathon",
+            "academic": "Academic project"
+        },
+        "links": {
+            "github": "GitHub",
+            "website": "Website",
+            "chromeWebStore": "Chrome Web Store",
+            "npm": "npm",
+            "googlePlay": "Google Play",
+            "appStore": "App Store"
+        },
+        "items": {
+            "leetSync": {
+                "title": "LeetSync",
+                "description": "A Chrome extension that connects LeetCode with GitHub, helping developers synchronize their solutions and track their coding progress."
+            },
+            "emergencyVehicleDetection": {
+                "title": "Emergency Vehicle Detection",
+                "description": "A computer vision system for real-time emergency vehicle detection and flashing light analysis, developed during the BEST Coding Marathon 2026."
+            },
+            "zdrofitCli": {
+                "title": "Zdrofit CLI",
+                "description": "An interactive terminal application for browsing fitness classes, managing reservations and handling multiple Zdrofit accounts."
+            },
+            "breathSense": {
+                "title": "BreathSense",
+                "description": "A mobile application for real-time respiratory monitoring and machine learning-based breathing analysis using Bluetooth wearable sensors."
+            },
+            "neuroHackathon": {
+                "title": "EEG Focus Analysis",
+                "description": "A real-time EEG signal processing system that estimates concentration levels and streams the results to an interactive interface."
+            }
+        }
+    }
 }
+
+

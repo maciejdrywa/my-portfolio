@@ -6,4 +6,7 @@ export interface NavigationLink {
 	href: string;
 }
 
-export const sectionsLinks: NavigationLink[] = [{ id: "about", href: "#about" }];
+export const sectionsLinks: NavigationLink[] = [
+	{ id: "about", href: "#about" },
+	{ id: "projects", href: "#projects" },
+];
