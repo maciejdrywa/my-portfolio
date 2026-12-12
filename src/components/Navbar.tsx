@@ -4,6 +4,7 @@ import siteData from "@/data/site";
 import { sectionsLinks } from "@/data/navigation";
 import {cn} from "@/lib/utils"
 import { Download } from "lucide-react";
+import MobileNavbar from "@/components/MobileNavbar";
 
 const focusRing =
 	"outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -84,6 +85,10 @@ export default function Navbar() {
                 </>
             )}
           </ul>
+
+          <div className="flex items-center gap-1 justify-self-end md:hidden">
+            <MobileNavbar />
+          </div>
         </div>
       </header>
   );
