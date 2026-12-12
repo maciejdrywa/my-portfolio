@@ -22,6 +22,7 @@ export interface NavbarMessages {
   linkedin: string;
   youtube: string;
   toggleTheme: string;
+  toggleLanguage: string;
 }
 
 export const navbarMessages: NavbarMessages = {
@@ -37,4 +38,5 @@ export const navbarMessages: NavbarMessages = {
   linkedin: "LinkedIn",
   youtube: "YouTube",
   toggleTheme: "Toggle light/dark theme",
+  toggleLanguage: "Switch language",
 };

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 import { ContactIcon } from "./contact-icon";
 import { getContactLinks } from "./contact-links";
+import { LanguageToggle } from "./language-toggle";
 import { MobileNav } from "./mobile-nav";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -95,11 +96,15 @@ export function Navbar() {
             </>
           )}
           <li className={contactLinks.length > 0 || cvPath ? "ml-2" : undefined}>
+            <LanguageToggle label={messages.toggleLanguage} />
+          </li>
+          <li>
             <ThemeToggle label={messages.toggleTheme} />
           </li>
         </ul>
 
         <div className="flex items-center gap-1 justify-self-end md:hidden">
+          <LanguageToggle label={messages.toggleLanguage} />
           <ThemeToggle label={messages.toggleTheme} />
           <MobileNav
             sections={sections}
