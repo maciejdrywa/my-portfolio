@@ -1,0 +1,32 @@
+{
+	"metadata": {
+		"description": "Maciej Drywa portfolio"
+	},
+	"navbar": {
+		"mainNavigation": "Main navigation",
+		"mobileNavigation": "Mobile navigation",
+		"contactAndProfiles": "Contact and profiles",
+		"openMenu": "Open menu",
+		"closeMenu": "Close menu",
+		"menuTitle": "Menu",
+		"email": "Email",
+		"cv": "CV"
+	},
+	"sections": {
+		"about": "About me"
+	},
+	"socials": {
+		"github": "GitHub",
+		"linkedin": "LinkedIn",
+		"youtube": "YouTube"
+	},
+	"hero": {
+		"prefix": "I'm",
+		"roles": ["Maciek", "a software engineer", "a full-stack developer", "a mobile app developer"],
+		"portraitAlt": "Portrait of {name}",
+		"paragraphs": [
+			"I'm a third-year Computer Science student at Gdańsk University of Technology, based in Gdańsk, Poland.",
+			"I build web and mobile applications and explore how AI and machine learning can turn ideas into useful products."
+		]
+	}
+}

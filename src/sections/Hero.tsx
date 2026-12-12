@@ -1,15 +1,13 @@
 import Image from "next/image";
 import siteData from "@/data/site";
 import BackspaceText from "@/components/BackspaceText";
-
-const prefix = "I'm";
-
-const roles = ["Maciek", "a software engineer", "a full-stack developer", "a mobile app developer"];
+import { format, getDictionary } from "@/i18n/get-dictionary";
 
 const paragraphClass = "max-w-2xl text-lg leading-relaxed text-foreground/80 md:text-xl";
 
-export default function Hero() {
+export default async function Hero() {
 	const { photo, name } = siteData;
+	const { prefix, roles, portraitAlt, paragraphs } = (await getDictionary()).hero;
 
 	return (
 		<section className="flex min-h-svh items-center">
@@ -20,7 +18,7 @@ export default function Hero() {
 							src={photo.src}
 							width={photo.width}
 							height={photo.height}
-							alt={`Portrait of ${name}`}
+							alt={format(portraitAlt, { name })}
 							loading="eager"
 							fetchPriority="high"
 							sizes="(min-width: 1280px) 320px, (min-width: 1024px) 280px, (min-width: 768px) 240px, (max-width: 360px) 180px, (max-width: 460px) 50vw, 230px"
@@ -35,7 +33,7 @@ export default function Hero() {
 							style={{ fontSize: "min(3.75rem, calc(100cqw / 12.6))" }}
 							className="relative leading-[1.15] font-semibold tracking-tight whitespace-nowrap text-foreground"
 						>
-
+							{/* Invisible copies of every phrase reserve space so the layout does not jump while typing */}
 							<span aria-hidden="true" className="grid">
 								{roles.map((role) => (
 									<span key={role} className="invisible col-start-1 row-start-1">
@@ -57,14 +55,11 @@ export default function Hero() {
 						</div>
 					</div>
 
-					<p className={`mt-6 ${paragraphClass}`}>
-						I&apos;m a third-year Computer Science student at Gdańsk University of Technology, based in Gdańsk,
-						Poland.
-					</p>
-					<p className={`mt-4 ${paragraphClass}`}>
-						I build web and mobile applications and explore how AI and machine learning can turn ideas into
-						useful products.
-					</p>
+					{paragraphs.map((paragraph, index) => (
+						<p key={index} className={`${index === 0 ? "mt-6" : "mt-4"} ${paragraphClass}`}>
+							{paragraph}
+						</p>
+					))}
 				</div>
 			</div>
 		</section>

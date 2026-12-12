@@ -6,6 +6,7 @@ import { Download, Mail, Menu, X } from "lucide-react";
 import siteData from "@/data/site";
 import { sectionsLinks } from "@/data/navigation";
 import { cn } from "@/lib/utils";
+import type { Dictionary } from "@/i18n/get-dictionary";
 
 const focusRing =
 	"outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -17,7 +18,13 @@ const menuLink = cn(
 	focusRing,
 );
 
-export default function MobileNavbar() {
+// Only plain strings, so they can be passed from the server Navbar to this Client Component
+interface MobileNavbarProps {
+	messages: Pick<Dictionary, "navbar" | "sections" | "socials">;
+}
+
+export default function MobileNavbar({ messages }: MobileNavbarProps) {
+	const t = messages.navbar;
 	const [open, setOpen] = useState(false);
 	const close = () => setOpen(false);
 
@@ -26,7 +33,7 @@ export default function MobileNavbar() {
 
 	return (
 		<Dialog.Root open={open} onOpenChange={setOpen}>
-			<Dialog.Trigger aria-label="Open menu" className={iconButton}>
+			<Dialog.Trigger aria-label={t.openMenu} className={iconButton}>
 				<Menu aria-hidden="true" className="size-5" />
 			</Dialog.Trigger>
 
@@ -36,14 +43,14 @@ export default function MobileNavbar() {
 				<Dialog.Popup className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,100vw)] flex-col border-l border-border bg-background px-5 py-3 transition-transform duration-200 data-ending-style:translate-x-full data-starting-style:translate-x-full md:hidden">
 					<div className="flex h-10 items-center justify-between">
 						<Dialog.Title className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-							Menu
+							{t.menuTitle}
 						</Dialog.Title>
-						<Dialog.Close aria-label="Close menu" className={iconButton}>
+						<Dialog.Close aria-label={t.closeMenu} className={iconButton}>
 							<X aria-hidden="true" className="size-5" />
 						</Dialog.Close>
 					</div>
 
-					<nav aria-label="Mobile navigation" className="mt-6">
+					<nav aria-label={t.mobileNavigation} className="mt-6">
 						<ul>
 							{sectionsLinks.map((section) => (
 								<li key={section.id}>
@@ -52,7 +59,7 @@ export default function MobileNavbar() {
 										onClick={close}
 										className={cn(menuLink, "text-2xl font-semibold tracking-tight")}
 									>
-										{section.label}
+										{messages.sections[section.id]}
 									</a>
 								</li>
 							))}
@@ -60,12 +67,12 @@ export default function MobileNavbar() {
 					</nav>
 
 					{hasContact && (
-						<ul aria-label="Contact and profiles" className="mt-8 border-t border-border pt-4">
+						<ul aria-label={t.contactAndProfiles} className="mt-8 border-t border-border pt-4">
 							{siteData.email && (
 								<li>
 									<a href={`mailto:${siteData.email}`} className={cn(menuLink, "text-sm")}>
 										<Mail aria-hidden="true" className="size-[18px]" />
-										Email
+										{t.email}
 									</a>
 								</li>
 							)}
@@ -78,7 +85,7 @@ export default function MobileNavbar() {
 										className={cn(menuLink, "text-sm")}
 									>
 										{social.icon && <social.icon className="size-[18px]" />}
-										{social.label}
+										{messages.socials[social.id]}
 									</a>
 								</li>
 							))}
@@ -90,7 +97,7 @@ export default function MobileNavbar() {
 										className={cn(menuLink, "font-mono text-xs tracking-wider uppercase")}
 									>
 										<Download aria-hidden="true" className="size-[18px]" />
-										CV
+										{t.cv}
 									</a>
 								</li>
 							)}
