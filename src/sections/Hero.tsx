@@ -1,6 +1,8 @@
 import Image from "next/image";
 import siteData from "@/data/site";
 import BackspaceText from "@/components/BackspaceText";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { BLUR_FADE_DELAY } from "@/lib/animation";
 import { format, getDictionary } from "@/i18n/get-dictionary";
 
 const paragraphClass = "max-w-2xl text-lg leading-relaxed text-foreground/80 md:text-xl";
@@ -13,7 +15,10 @@ export default async function Hero() {
 		<section id="hero" className="flex min-h-svh items-center">
 			<div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-5 md:px-8 lg:flex-row lg:items-center lg:gap-12 xl:gap-16">
 				{photo && (
-					<div className="w-[clamp(180px,60vw,260px)] shrink-0 self-center md:w-60 lg:w-[280px] lg:self-auto xl:w-[320px]">
+					<BlurFade
+						delay={BLUR_FADE_DELAY}
+						className="w-[clamp(180px,60vw,260px)] shrink-0 self-center md:w-60 lg:w-[280px] lg:self-auto xl:w-[320px]"
+					>
 						<Image
 							src={photo.src}
 							width={photo.width}
@@ -24,11 +29,11 @@ export default async function Hero() {
 							sizes="(min-width: 1280px) 320px, (min-width: 1024px) 280px, (min-width: 768px) 240px, (max-width: 360px) 180px, (max-width: 460px) 50vw, 230px"
 							className="block h-auto w-full [mask-image:linear-gradient(#000_0%_72%,transparent_100%)]"
 						/>
-					</div>
+					</BlurFade>
 				)}
 
 				<div className="w-full min-w-0 lg:w-auto lg:flex-1">
-					<div className="@container w-full">
+					<BlurFade delay={BLUR_FADE_DELAY * 2} className="@container w-full">
 						<div
 							style={{ fontSize: "min(3.75rem, calc(100cqw / 12.6))" }}
 							className="relative leading-[1.15] font-semibold tracking-tight whitespace-nowrap text-foreground"
@@ -53,12 +58,12 @@ export default async function Hero() {
 								className="absolute inset-0"
 							/>
 						</div>
-					</div>
+					</BlurFade>
 
 					{paragraphs.map((paragraph, index) => (
-						<p key={index} className={`${index === 0 ? "mt-6" : "mt-4"} ${paragraphClass}`}>
-							{paragraph}
-						</p>
+						<BlurFade key={index} delay={BLUR_FADE_DELAY * (3 + index)} className={index === 0 ? "mt-6" : "mt-4"}>
+							<p className={paragraphClass}>{paragraph}</p>
+						</BlurFade>
 					))}
 				</div>
 			</div>

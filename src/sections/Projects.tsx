@@ -2,8 +2,10 @@ import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
 import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 import { GithubIcon } from "@/components/icons";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { projects, type Project } from "@/data/projects";
 import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
+import { BLUR_FADE_DELAY } from "@/lib/animation";
 import { cn } from "@/lib/utils";
 
 const focusRing =
@@ -80,10 +82,12 @@ export default async function Projects() {
 			<div className="mx-auto w-full max-w-6xl px-5 md:px-8">
 				{/* Same header layout as the About section */}
 				<div className="flex flex-col gap-6 border-t border-border pt-10 md:pt-12 lg:flex-row lg:gap-12 xl:gap-16">
-					<h2 className="text-3xl font-semibold tracking-tight text-foreground lg:w-[280px] lg:shrink-0 xl:w-[320px]">
-						{dict.sections.projects}
-					</h2>
-					<p className="max-w-2xl text-lg leading-relaxed text-foreground/80 md:text-xl">{texts.intro}</p>
+					<BlurFade inView className="lg:w-[280px] lg:shrink-0 xl:w-[320px]">
+						<h2 className="text-3xl font-semibold tracking-tight text-foreground">{dict.sections.projects}</h2>
+					</BlurFade>
+					<BlurFade inView delay={BLUR_FADE_DELAY}>
+						<p className="max-w-2xl text-lg leading-relaxed text-foreground/80 md:text-xl">{texts.intro}</p>
+					</BlurFade>
 				</div>
 
 				<ScrollStack
@@ -100,7 +104,9 @@ export default async function Projects() {
 				>
 					{projects.map((project) => (
 						<ScrollStackItem key={project.id}>
-							<ProjectCard project={project} texts={texts} />
+							<BlurFade inView>
+								<ProjectCard project={project} texts={texts} />
+							</BlurFade>
 						</ScrollStackItem>
 					))}
 				</ScrollStack>

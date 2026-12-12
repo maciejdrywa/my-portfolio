@@ -47,8 +47,9 @@
 		]
 	},
     "projects": {
-        "title": "Projects",
-        "description": "A selection of my work in software engineering, application development and artificial intelligence.",
+        "intro": "A selection of my work in software engineering, application development and artificial intelligence.",
+        "technologies": "Technologies used",
+        "imagePlaceholder": "Preview coming soon",
         "kinds": {
             "personal": "Personal project",
             "team": "Team project",
@@ -58,6 +59,7 @@
         "links": {
             "github": "GitHub",
             "website": "Website",
+            "download": "Download",
             "chromeWebStore": "Chrome Web Store",
             "npm": "npm",
             "googlePlay": "Google Play",
