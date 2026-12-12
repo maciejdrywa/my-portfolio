@@ -56,6 +56,7 @@ export const projects: Project[] = [
             type: "npm",
             href: "https://www.npmjs.com/package/zdrofit-cli",
         },
+        image: {src: "/images/projects/zdrofitcli-thumbnail.webp", width: 1920, height: 1080 }
     },
     {
         id: "breathSense",
