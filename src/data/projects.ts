@@ -39,6 +39,7 @@ export const projects: Project[] = [
             type: "chromeWebStore",
             href: "https://chromewebstore.google.com/detail/leetsync-synchronize-leet/igkbgchbbjnejblgcjjjfapabfpbfmpa",
         },
+        image: {src: "/images/projects/leetsync-thumbnail.webp", width: 1920, height: 1080 }
     },
     {
         id: "zdrofitCli",
@@ -56,7 +57,7 @@ export const projects: Project[] = [
             type: "npm",
             href: "https://www.npmjs.com/package/zdrofit-cli",
         },
-        image: {src: "/images/projects/zdrofitcli-thumbnail.webp", width: 1920, height: 1080 }
+        image: {src: "/images/projects/zdrofitcli-thumbnail.webp", width: 1920, height: 1032 }
     },
     {
         id: "breathSense",
@@ -85,6 +86,7 @@ export const projects: Project[] = [
             "Docker",
         ],
         repo: "https://github.com/KN-Parametr/BestHackathon2026",
+        image: {src: "/images/projects/vehicledetection-thumbnail.webp", width: 920, height: 540 }
     },
 ];
 
