@@ -84,7 +84,9 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  color-scheme: dark;
+  /* #141414, same as the production site */
+  --background: oklch(0.191 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
@@ -128,4 +130,11 @@
     @apply font-sans;
     @apply scroll-smooth;
   }
+}
+
+/* Theme toggle (Magic UI): the clip-path animation is driven from JS, so disable the default cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

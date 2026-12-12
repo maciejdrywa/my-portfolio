@@ -10,7 +10,8 @@
 		"closeMenu": "Close menu",
 		"menuTitle": "Menu",
 		"email": "Email",
-		"cv": "CV"
+		"cv": "CV",
+		"toggleTheme": "Toggle light/dark theme"
 	},
 	"sections": {
 		"about": "About me"
@@ -22,7 +23,12 @@
 	},
 	"hero": {
 		"prefix": "I'm",
-		"roles": ["Maciek", "a software engineer", "a full-stack developer", "a mobile app developer"],
+		"roles": [
+			"Maciek",
+			"a software engineer",
+			"a full-stack developer",
+			"a mobile app developer"
+		],
 		"portraitAlt": "Portrait of {name}",
 		"paragraphs": [
 			"I'm a third-year Computer Science student at Gdańsk University of Technology, based in Gdańsk, Poland.",

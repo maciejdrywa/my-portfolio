@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import siteData from "@/data/site";
 import { getLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { themeScript } from "@/lib/theme-script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +32,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang={await getLocale()}
       translate="no"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // The theme script adds the "dark" class before React hydrates
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <Navbar />
         {children}

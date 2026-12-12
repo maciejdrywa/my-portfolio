@@ -5,11 +5,14 @@ import { sectionsLinks } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 import { getDictionary } from "@/i18n/get-dictionary";
 import MobileNavbar from "@/components/MobileNavbar";
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 
 const focusRing =
 	"outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const navLink = `inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground ${focusRing}`;
+
+const themeButton = cn(navLink, "size-10 justify-center rounded-md");
 
 export default async function Navbar() {
 	const dict = await getDictionary();
@@ -85,9 +88,14 @@ export default async function Navbar() {
 							</li>
 						</>
 					)}
+					<li aria-hidden="true" className="mx-3 h-5 w-px bg-border" />
+					<li>
+						<AnimatedThemeToggler aria-label={t.toggleTheme} title={t.toggleTheme} className={themeButton} />
+					</li>
 				</ul>
 
 				<div className="flex items-center gap-1 justify-self-end md:hidden">
+					<AnimatedThemeToggler aria-label={t.toggleTheme} title={t.toggleTheme} className={themeButton} />
 					<MobileNavbar messages={{ navbar: dict.navbar, sections: dict.sections, socials: dict.socials }} />
 				</div>
 			</div>
