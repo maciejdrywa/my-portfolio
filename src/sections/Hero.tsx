@@ -27,7 +27,7 @@ export default async function Hero() {
 							loading="eager"
 							fetchPriority="high"
 							sizes="(min-width: 1280px) 320px, (min-width: 1024px) 280px, (min-width: 768px) 240px, (max-width: 360px) 180px, (max-width: 460px) 50vw, 230px"
-							className="block h-auto w-full [mask-image:linear-gradient(#000_0%_72%,transparent_100%)]"
+							className="block h-auto w-full object-contain [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]"
 						/>
 					</BlurFade>
 				)}
