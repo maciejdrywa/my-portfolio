@@ -3,7 +3,6 @@ import About from "@/sections/About";
 import Projects from "@/sections/Projects";
 import Experience from "@/sections/Experience";
 import Contact from "@/sections/Contact";
-import FindMe from "@/sections/FindMe";
 import siteData from "@/data/site";
 
 // Structured data that helps Google connect this site with the person's profiles
@@ -29,7 +28,6 @@ export default function Home() {
 			<Projects />
 			<Experience />
 			<Contact />
-			<FindMe />
 		</main>
 	);
 }

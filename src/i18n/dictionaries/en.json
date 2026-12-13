@@ -125,10 +125,6 @@
         "emailLabel": "Email",
         "locationLabel": "Location"
     },
-    "findMe": {
-        "title": "Find me online",
-        "profiles": "Profiles"
-    },
     "footer": {
         "backToTop": "Back to top"
     }

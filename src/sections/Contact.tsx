@@ -20,9 +20,16 @@ interface ContactEntry {
 	value: string;
 	// Entries without a link (e.g. the location) are rendered as plain text
 	href?: string;
+	// Profiles on other sites open in a new tab
+	external?: boolean;
 }
 
-// Profiles on other sites live in the separate "Find me online" section
+// "github.com/user" instead of "https://github.com/user/", so the value is short enough to read at a glance
+function formatProfileUrl(href: string): string {
+	const { host, pathname } = new URL(href);
+	return `${host.replace(/^www\./, "")}${pathname.replace(/\/$/, "")}`;
+}
+
 function getEntries(dict: Dictionary): ContactEntry[] {
 	const entries: ContactEntry[] = [];
 
@@ -34,6 +41,12 @@ function getEntries(dict: Dictionary): ContactEntry[] {
 			value: siteData.email,
 			href: `mailto:${siteData.email}`,
 		});
+	}
+
+	// Socials without a link or an icon (e.g. YouTube for now) are not shown
+	for (const { id, href, icon } of siteData.socials) {
+		if (!href || !icon) continue;
+		entries.push({ id, icon, label: dict.socials[id], value: formatProfileUrl(href), href, external: true });
 	}
 
 	if (siteData.location) {
@@ -60,7 +73,11 @@ function ContactRow({ entry }: { entry: ContactEntry }) {
 	if (!entry.href) return <div className={rowClass}>{content}</div>;
 
 	return (
-		<a href={entry.href} className={cn(rowClass, "rounded-sm transition-colors hover:text-muted-foreground", focusRing)}>
+		<a
+			href={entry.href}
+			{...(entry.external && { target: "_blank", rel: "noopener noreferrer" })}
+			className={cn(rowClass, "rounded-sm transition-colors hover:text-muted-foreground", focusRing)}
+		>
 			{content}
 			<ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
 		</a>
