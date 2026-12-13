@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useState, type CSSProperties } from "react"
-import { motion } from "motion/react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { motion, useInView, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -102,6 +102,13 @@ export function LightRays({
     setRays(createRays(count, cycleDuration))
   }, [count, cycleDuration])
 
+  const innerRef = useRef<HTMLDivElement>(null)
+  const reducedMotion = useReducedMotion()
+  // Rays animate only while the effect is on screen and the user did not ask for reduced motion;
+  // the static gradients below stay visible either way
+  const inView = useInView(innerRef)
+  const animateRays = inView && !reducedMotion
+
   return (
     <div
       ref={ref}
@@ -119,7 +126,7 @@ export function LightRays({
       }
       {...props}
     >
-      <div className="absolute inset-0 overflow-hidden">
+      <div ref={innerRef} className="absolute inset-0 overflow-hidden">
         <div
           aria-hidden
           className="absolute inset-0 opacity-60"
@@ -140,9 +147,7 @@ export function LightRays({
             } as CSSProperties
           }
         />
-        {rays.map((ray) => (
-          <Ray key={ray.id} {...ray} />
-        ))}
+        {animateRays && rays.map((ray) => <Ray key={ray.id} {...ray} />)}
       </div>
     </div>
   )

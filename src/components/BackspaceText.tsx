@@ -108,7 +108,7 @@ export default function BackspaceText({
 	return (
 		<Component className={className}>
 			<span className="sr-only">
-				{before} {words.join(" ")}
+				{before} {words.join(", ")}
 			</span>
 			<span aria-hidden="true">
 				{before}{" "}
