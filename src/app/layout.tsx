@@ -50,7 +50,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <LightRays color="gray"/>
+        {/* Fades out towards the bottom so the tinted hero background blends into the next section */}
+        <LightRays color="gray" className="[mask-image:linear-gradient(to_bottom,#000_50%,transparent)]" />
         <Navbar />
         {children}
         <Footer />
