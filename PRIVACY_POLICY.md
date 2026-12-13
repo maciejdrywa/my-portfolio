@@ -3,8 +3,6 @@
 Website: <https://maciejdrywa.com>
 Last updated: 13 December 2026
 
-> **Draft.** This text describes how the website is actually built (see the code in this repository). It is not legal advice. Review it, fill in the marked placeholders and, if needed, consult a lawyer before publishing.
-
 ## 1. Who is responsible for your data
 
 The controller of personal data processed through this website is **Maciej Drywa**, Gdańsk, Poland.

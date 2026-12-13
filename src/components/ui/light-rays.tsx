@@ -98,7 +98,10 @@ export function LightRays({
   const [rays, setRays] = useState<LightRay[]>([])
   const cycleDuration = Math.max(speed, 0.1)
 
+  // Rays are random, so they must be created after mount: generating them during render would differ
+  // between the server and the client and break hydration
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRays(createRays(count, cycleDuration))
   }, [count, cycleDuration])
 
