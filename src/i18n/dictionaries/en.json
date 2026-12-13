@@ -16,7 +16,8 @@
 	"sections": {
 		"about": "About me",
 		"projects": "Projects",
-		"experience": "Experience"
+		"experience": "Experience",
+		"contact": "Contact"
 	},
 	"socials": {
 		"github": "GitHub",
@@ -114,5 +115,17 @@
                 "description": "Third-year student focused on software engineering, algorithms and machine learning."
             }
         }
+    },
+    "contact": {
+        "intros": {
+            "internship": "Looking for an internship or a junior role? Let's talk.",
+            "general": "Have a project or an idea in mind? Get in touch."
+        },
+        "cta": "Email me",
+        "emailLabel": "Email",
+        "locationLabel": "Location"
+    },
+    "footer": {
+        "backToTop": "Back to top"
     }
 }

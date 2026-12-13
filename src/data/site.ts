@@ -17,6 +17,8 @@ export interface SiteData {
     url: string;
     // Contact email
     email?: string;
+    // Place shown in the contact section
+    location?: string;
     // User social accounts links
     socials: Social[];
     // User cv file link
@@ -31,6 +33,7 @@ export const siteData: SiteData = {
     name: "Maciej Drywa",
     url: "https://maciejdrywa.com",
     email: "mac.drywa@gmail.com",
+    location: "Gdańsk, Poland",
     socials: [
         {id: "github", href: "https://github.com/maciejdrywa", icon: GithubIcon},
         {id: "linkedin", href: "https://www.linkedin.com/in/maciej-drywa/", icon: LinkedinIcon},

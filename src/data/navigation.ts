@@ -10,4 +10,5 @@ export const sectionsLinks: NavigationLink[] = [
 	{ id: "about", href: "#about" },
 	{ id: "projects", href: "#projects" },
 	{ id: "experience", href: "#experience" },
+	{ id: "contact", href: "#contact" },
 ];

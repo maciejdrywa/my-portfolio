@@ -129,6 +129,8 @@
   html {
     @apply font-sans;
     @apply scroll-smooth;
+    /* Same as the height of the fixed navbar (h-16), so anchor links do not hide a section's heading under it */
+    scroll-padding-top: 4rem;
   }
 }
 
