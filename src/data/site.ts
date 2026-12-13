@@ -40,7 +40,7 @@ export const siteData: SiteData = {
     name: "Maciej Drywa",
     url: "https://maciejdrywa.com",
     headline: "Software Engineer & Full-Stack Developer",
-    lastModified: "2026-12-12",
+    lastModified: "2026-12-13",
     privacyPolicyUrl: "https://github.com/maciejdrywa/my-portfolio/blob/main/PRIVACY_POLICY.md",
     email: "mac.drywa@gmail.com",
     location: "Gdańsk, Poland",

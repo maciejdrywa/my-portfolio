@@ -84,10 +84,6 @@
             "breathSense": {
                 "title": "BreathSense",
                 "description": "A mobile application for real-time respiratory monitoring and machine learning-based breathing analysis using Bluetooth wearable sensors."
-            },
-            "neuroHackathon": {
-                "title": "EEG Focus Analysis",
-                "description": "A real-time EEG signal processing system that estimates concentration levels and streams the results to an interactive interface."
             }
         }
     },

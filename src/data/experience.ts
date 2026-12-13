@@ -12,7 +12,7 @@ export interface ExperienceEntry {
 	end?: number;
 }
 
-// Placeholder data for development, newest first
+
 export const experience: ExperienceEntry[] = [
     {
         id: "itInfrastructureTechnician2025",
