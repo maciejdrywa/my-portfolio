@@ -52,6 +52,8 @@ export default async function Experience() {
 							<a
 								href={siteData.cvPath}
 								download
+								data-analytics-event="cv_download"
+								data-analytics-location="experience"
 								className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mt-6 min-h-10 px-4")}
 							>
 								<Download aria-hidden="true" />

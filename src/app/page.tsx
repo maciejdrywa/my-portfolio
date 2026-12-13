@@ -3,26 +3,17 @@ import About from "@/sections/About";
 import Projects from "@/sections/Projects";
 import Experience from "@/sections/Experience";
 import Contact from "@/sections/Contact";
-import siteData from "@/data/site";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { buildProfilePageJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
-// Structured data that helps Google connect this site with the person's profiles
-const personJsonLd = {
-	"@context": "https://schema.org",
-	"@type": "Person",
-	name: siteData.name,
-	url: siteData.url,
-	...(siteData.photo && { image: `${siteData.url}${siteData.photo.src}` }),
-	sameAs: siteData.socials.flatMap((social) => (social.href ? [social.href] : [])),
-};
+export default async function Home() {
+	const dict = await getDictionary();
+	// Structured data that helps Google connect this site with the person's profiles
+	const profilePageJsonLd = buildProfilePageJsonLd(dict.metadata.description);
 
-export default function Home() {
 	return (
 		<main className="flex-1">
-			<script
-				type="application/ld+json"
-				// Escaping "<" prevents a value from closing the script tag early
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
-			/>
+			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profilePageJsonLd) }} />
 			<Hero />
 			<About />
 			<Projects />

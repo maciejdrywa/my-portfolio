@@ -70,7 +70,12 @@ export default function MobileNavbar({ messages }: MobileNavbarProps) {
 						<ul aria-label={t.contactAndProfiles} className="mt-8 border-t border-border pt-4">
 							{siteData.email && (
 								<li>
-									<a href={`mailto:${siteData.email}`} className={cn(menuLink, "text-sm")}>
+									<a
+											href={`mailto:${siteData.email}`}
+											data-analytics-event="email_click"
+											data-analytics-location="mobile_menu"
+											className={cn(menuLink, "text-sm")}
+										>
 										<Mail aria-hidden="true" className="size-[18px]" />
 										{t.email}
 									</a>
@@ -94,6 +99,8 @@ export default function MobileNavbar({ messages }: MobileNavbarProps) {
 									<a
 										href={siteData.cvPath}
 										download
+										data-analytics-event="cv_download"
+										data-analytics-location="mobile_menu"
 										className={cn(menuLink, "font-mono text-xs tracking-wider uppercase")}
 									>
 										<Download aria-hidden="true" className="size-[18px]" />

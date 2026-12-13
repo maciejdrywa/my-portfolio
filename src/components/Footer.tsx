@@ -1,4 +1,5 @@
 import { ArrowUp } from "lucide-react";
+import { CookieSettingsButton } from "@/components/ConsentBanner";
 import siteData from "@/data/site";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -8,7 +9,7 @@ const focusRing =
 // Hardcoded on purpose: with Cache Components the current date cannot be read while the page is prerendered
 const COPYRIGHT_YEAR = 2026;
 
-export default async function Footer() {
+export default async function Footer({ showCookieSettings = false }: { showCookieSettings?: boolean }) {
 	const dict = await getDictionary();
 
 	return (
@@ -17,6 +18,7 @@ export default async function Footer() {
 				<p>
 					© {COPYRIGHT_YEAR} {siteData.name}
 				</p>
+				{showCookieSettings && <CookieSettingsButton label={dict.analytics.cookieSettings} />}
 				<a
 					href="#hero"
 					className={`inline-flex min-h-10 items-center gap-2 rounded-sm transition-colors hover:text-foreground ${focusRing}`}

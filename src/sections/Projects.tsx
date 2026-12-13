@@ -4,7 +4,7 @@ import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 import { GithubIcon } from "@/components/icons";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { projects, type Project } from "@/data/projects";
-import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
+import { format, getDictionary, type Dictionary } from "@/i18n/get-dictionary";
 import { BLUR_FADE_DELAY } from "@/lib/animation";
 import { cn } from "@/lib/utils";
 
@@ -39,13 +39,29 @@ function ProjectCard({ project, texts }: { project: Project; texts: Dictionary["
 
 				<div className="mt-4 flex flex-wrap gap-x-6">
 					{project.repo && (
-						<a href={project.repo} target="_blank" rel="noopener noreferrer" className={projectLink}>
+						<a
+								href={project.repo}
+								target="_blank"
+								rel="noopener noreferrer"
+								data-analytics-event="project_link_click"
+								data-analytics-project={project.id}
+								data-analytics-link="github"
+								className={projectLink}
+							>
 							<GithubIcon className="size-[18px]" />
 							{texts.links.github}
 						</a>
 					)}
 					{project.release && (
-						<a href={project.release.href} target="_blank" rel="noopener noreferrer" className={projectLink}>
+						<a
+								href={project.release.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								data-analytics-event="project_link_click"
+								data-analytics-project={project.id}
+								data-analytics-link={project.release.type}
+								className={projectLink}
+							>
 							<ReleaseIcon aria-hidden="true" className="size-[18px]" />
 							{texts.links[project.release.type]}
 						</a>
@@ -58,7 +74,7 @@ function ProjectCard({ project, texts }: { project: Project; texts: Dictionary["
 					src={project.image.src}
 					width={project.image.width}
 					height={project.image.height}
-					alt={title}
+					alt={format(texts.imageAlt, { title })}
 					sizes="(min-width: 1152px) 520px, (min-width: 768px) 45vw, 100vw"
 					className="aspect-video w-full rounded-lg border border-border object-cover"
 				/>

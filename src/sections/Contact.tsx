@@ -75,6 +75,10 @@ function ContactRow({ entry }: { entry: ContactEntry }) {
 	return (
 		<a
 			href={entry.href}
+			{...(entry.id === "email" && {
+				"data-analytics-event": "email_click",
+				"data-analytics-location": "contact_list",
+			})}
 			{...(entry.external && { target: "_blank", rel: "noopener noreferrer" })}
 			className={cn(rowClass, "rounded-sm transition-colors hover:text-muted-foreground", focusRing)}
 		>
@@ -100,6 +104,8 @@ export default async function Contact() {
 						{siteData.email && (
 							<a
 								href={`mailto:${siteData.email}`}
+								data-analytics-event="email_click"
+								data-analytics-location="contact_cta"
 								className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mt-6 min-h-10 px-4")}
 							>
 								<Mail aria-hidden="true" />

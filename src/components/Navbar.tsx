@@ -44,6 +44,8 @@ export default async function Navbar() {
 						<li>
 							<a
 								href={`mailto:${siteData.email}`}
+								data-analytics-event="email_click"
+								data-analytics-location="navbar"
 								aria-label={t.email}
 								title={t.email}
 								className={`${navLink} size-10 justify-center rounded-md`}
@@ -79,6 +81,8 @@ export default async function Navbar() {
 								<a
 									href={siteData.cvPath}
 									download
+									data-analytics-event="cv_download"
+									data-analytics-location="navbar"
 									className={cn(navLink, "min-h-10 rounded-sm px-1 font-mono text-xs tracking-wider uppercase")}
 								>
 									<Download aria-hidden="true" className="size-[18px]" />

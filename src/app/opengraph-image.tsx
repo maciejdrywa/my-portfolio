@@ -14,7 +14,7 @@ const MUTED = "#737373";
 
 const PHOTO_WIDTH = 480;
 
-export const alt = `${siteData.name} – ${JOB_TITLE}`;
+export const alt = `${siteData.name} - ${siteData.headline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
