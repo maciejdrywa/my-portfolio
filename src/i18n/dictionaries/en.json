@@ -91,31 +91,31 @@
         }
     },
     "experience": {
-        "intro": "Where I have worked and studied. The full details are in my CV.",
-        "present": "Present",
-        "downloadCv": "Download CV",
-        "kinds": {
-            "work": "Work",
-            "education": "Education"
-        },
-        "items": {
-            "juniorDeveloper": {
-                "role": "Junior Software Developer",
-                "organization": "Northwind Labs",
-                "description": "Built features for an internal dashboard and designed REST endpoints used by the support team."
-            },
-            "softwareIntern": {
-                "role": "Software Engineering Intern",
-                "organization": "Northwind Labs",
-                "description": "Worked on the frontend of an internal tool and took part in code reviews and sprint planning."
-            },
-            "bsc": {
-                "role": "BSc in Computer Science",
-                "organization": "Gdańsk University of Technology",
-                "description": "Third-year student focused on software engineering, algorithms and machine learning."
-            }
-        }
+    "intro": "My experience in IT infrastructure and my education in computer science. More details are available in my CV.",
+    "present": "Present",
+    "downloadCv": "Download CV",
+    "kinds": {
+        "work": "Work",
+        "education": "Education"
     },
+    "items": {
+        "itInfrastructureTechnician2025": {
+            "role": "IT Infrastructure Technician",
+            "organization": "IT Stosio",
+            "description": "Summer 2025 seasonal contract. Provided on-site IT support at fuel stations across the Pomeranian region. Maintained existing network infrastructure, diagnosed and resolved connectivity issues."
+        },
+        "itInfrastructureTechnician2024": {
+            "role": "IT Infrastructure Technician",
+            "organization": "IT Stosio",
+            "description": "Summer 2024 seasonal contract. Responsible for server and network migrations for fuel stations across Poland, including network configuration. Provided on-site technical support across the Pomeranian region, troubleshooting and repairing network infrastructure and IT hardware."
+        },
+        "beng": {
+            "role": "B.Eng. in Computer Science",
+            "organization": "Gdańsk University of Technology",
+            "description": "Studying algorithms and data structures, object-oriented programming, operating systems, databases, computer networks and web application development. Expected graduation: February 2028."
+        }
+    }
+},
     "contact": {
         "intros": {
             "internship": "Looking for an internship or a junior role? Let's talk.",

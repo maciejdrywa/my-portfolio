@@ -14,7 +14,21 @@ export interface ExperienceEntry {
 
 // Placeholder data for development, newest first
 export const experience: ExperienceEntry[] = [
-	{ id: "juniorDeveloper", kind: "work", start: 2025, end: 2026 },
-	{ id: "softwareIntern", kind: "work", start: 2024, end: 2025 },
-	{ id: "bsc", kind: "education", start: 2023 },
+    {
+        id: "itInfrastructureTechnician2025",
+        kind: "work",
+        start: 2025,
+        end: 2025,
+    },
+    {
+        id: "itInfrastructureTechnician2024",
+        kind: "work",
+        start: 2024,
+        end: 2024,
+    },
+    {
+        id: "beng",
+        kind: "education",
+        start: 2024,
+    },
 ];
