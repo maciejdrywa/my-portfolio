@@ -15,7 +15,8 @@
 	},
 	"sections": {
 		"about": "About me",
-		"projects": "Projects"
+		"projects": "Projects",
+		"experience": "Experience"
 	},
 	"socials": {
 		"github": "GitHub",
@@ -87,7 +88,31 @@
                 "description": "A real-time EEG signal processing system that estimates concentration levels and streams the results to an interactive interface."
             }
         }
+    },
+    "experience": {
+        "intro": "Where I have worked and studied. The full details are in my CV.",
+        "present": "Present",
+        "downloadCv": "Download CV",
+        "kinds": {
+            "work": "Work",
+            "education": "Education"
+        },
+        "items": {
+            "juniorDeveloper": {
+                "role": "Junior Software Developer",
+                "organization": "Northwind Labs",
+                "description": "Built features for an internal dashboard and designed REST endpoints used by the support team."
+            },
+            "softwareIntern": {
+                "role": "Software Engineering Intern",
+                "organization": "Northwind Labs",
+                "description": "Worked on the frontend of an internal tool and took part in code reviews and sprint planning."
+            },
+            "bsc": {
+                "role": "BSc in Computer Science",
+                "organization": "Gdańsk University of Technology",
+                "description": "Third-year student focused on software engineering, algorithms and machine learning."
+            }
+        }
     }
 }
-
-

@@ -37,11 +37,12 @@ export function BlurFade({
 	const reduceMotion = useReducedMotion();
 
 	const axis = direction === "left" || direction === "right" ? "x" : "y";
-	const distance = reduceMotion ? 0 : direction === "right" || direction === "down" ? -offset : offset;
-	const hiddenBlur = reduceMotion ? "0px" : blur;
+	const distance = direction === "right" || direction === "down" ? -offset : offset;
 
+	// The hidden state must not depend on the reduced-motion preference: it is rendered on the server,
+	// where the preference is unknown, and a different client value would break hydration
 	const variants: Variants = {
-		hidden: { [axis]: distance, opacity: 0, filter: `blur(${hiddenBlur})` },
+		hidden: { [axis]: distance, opacity: 0, filter: `blur(${blur})` },
 		visible: { [axis]: 0, opacity: 1, filter: "blur(0px)" },
 	};
 
@@ -51,7 +52,12 @@ export function BlurFade({
 			initial="hidden"
 			animate={!inView || isInView ? "visible" : "hidden"}
 			variants={variants}
-			transition={{ delay, duration, ease: "easeOut" }}
+			// Reduced motion: only the opacity fades, the offset and blur jump to their end state at once
+			transition={
+				reduceMotion
+					? { opacity: { delay, duration, ease: "easeOut" }, default: { delay, duration: 0 } }
+					: { delay, duration, ease: "easeOut" }
+			}
 			className={className}
 		>
 			{children}
