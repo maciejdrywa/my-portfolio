@@ -1,0 +1,136 @@
+{
+	"metadata": {
+		"description": "Portfolio of Maciej Drywa, a Computer Science student at Gdańsk University of Technology building web and mobile applications with TypeScript, React and Python."
+	},
+	"navbar": {
+		"mainNavigation": "Main navigation",
+		"mobileNavigation": "Mobile navigation",
+		"contactAndProfiles": "Contact and profiles",
+		"openMenu": "Open menu",
+		"closeMenu": "Close menu",
+		"menuTitle": "Menu",
+		"email": "Email",
+		"cv": "CV",
+		"toggleTheme": "Toggle light/dark theme"
+	},
+	"sections": {
+		"about": "About me",
+		"projects": "Projects",
+		"experience": "Experience",
+		"contact": "Contact"
+	},
+	"socials": {
+		"github": "GitHub",
+		"linkedin": "LinkedIn",
+		"youtube": "YouTube"
+	},
+	"hero": {
+		"prefix": "I'm",
+		"roles": [
+			"Maciej Drywa",
+			"a software engineer",
+			"a full-stack developer",
+			"a mobile app developer"
+		],
+		"portraitAlt": "Portrait of {name}",
+		"paragraphs": [
+			"I build web and mobile applications and explore how AI and machine learning can turn ideas into useful products.",
+			"Currently, I'm a third-year Computer Science student at Gdańsk University of Technology in Poland."
+		]
+	},
+	"about": {
+		"technologiesLabel": "Technologies I work with",
+		"intro": [
+			"I'm Maciej Drywa. Alongside my studies, I've learned most of what I know about software by building it: my own side projects, team projects and hackathons. What I enjoy most is taking a rough idea and carrying it end to end, from the data model and API to the screen someone actually uses.",
+			"I work across the stack. On the frontend I mostly use TypeScript, React and Next.js, with React Native when the same idea needs to live on a phone. On the backend I write TypeScript, Python code and now I'm learning Spring."
+		],
+		"outro": [
+			"Next, I want to grow as a software engineer who combines full-stack development with AI features implementation. I'd like to build products of my own, and software that is genuinely useful to the people using it."
+		]
+	},
+    "projects": {
+        "intro": "A selection of my work in software engineering, application development and artificial intelligence.",
+        "technologies": "Technologies used",
+        "imagePlaceholder": "Preview coming soon",
+        "imageAlt": "Screenshot of {title}",
+        "kinds": {
+            "personal": "Personal project",
+            "team": "Team project",
+            "hackathon": "Hackathon",
+            "academic": "Academic project"
+        },
+        "links": {
+            "github": "GitHub",
+            "website": "Website",
+            "download": "Download",
+            "chromeWebStore": "Chrome Web Store",
+            "npm": "npm",
+            "googlePlay": "Google Play",
+            "appStore": "App Store"
+        },
+        "items": {
+            "leetSync": {
+                "title": "LeetSync",
+                "description": "A Chrome extension that connects LeetCode with GitHub, helping developers synchronize their solutions and track their coding progress."
+            },
+            "emergencyVehicleDetection": {
+                "title": "Emergency Vehicle Detection",
+                "description": "A computer vision system for real-time emergency vehicle detection and flashing light analysis, developed during the BEST Coding Marathon 2026."
+            },
+            "zdrofitCli": {
+                "title": "Zdrofit CLI",
+                "description": "An interactive terminal application for browsing fitness classes, managing reservations and handling multiple Zdrofit accounts."
+            },
+            "breathSense": {
+                "title": "BreathSense",
+                "description": "A mobile application for real-time respiratory monitoring and machine learning-based breathing analysis using Bluetooth wearable sensors."
+            }
+        }
+    },
+    "experience": {
+    "intro": "My experience in IT infrastructure and my education in computer science. More details are available in my CV.",
+    "present": "Present",
+    "downloadCv": "Download CV",
+    "kinds": {
+        "work": "Work",
+        "education": "Education"
+    },
+    "items": {
+        "itInfrastructureTechnician2025": {
+            "role": "IT Infrastructure Technician",
+            "organization": "IT Stosio",
+            "description": "Summer 2025 seasonal contract. Provided on-site IT support at fuel stations across the Pomeranian region. Maintained existing network infrastructure, diagnosed and resolved connectivity issues."
+        },
+        "itInfrastructureTechnician2024": {
+            "role": "IT Infrastructure Technician",
+            "organization": "IT Stosio",
+            "description": "Summer 2024 seasonal contract. Responsible for server and network migrations for fuel stations across Poland, including network configuration. Provided on-site technical support across the Pomeranian region, troubleshooting and repairing network infrastructure and IT hardware."
+        },
+        "beng": {
+            "role": "B.Eng. in Computer Science",
+            "organization": "Gdańsk University of Technology",
+            "description": "Studying algorithms and data structures, object-oriented programming, operating systems, databases, computer networks and web application development. Expected graduation: February 2028."
+        }
+    }
+},
+    "contact": {
+        "intros": {
+            "internship": "Looking for an internship or a junior role? Let's talk.",
+            "general": "Have a project or an idea in mind? Get in touch."
+        },
+        "cta": "Email me",
+        "emailLabel": "Email",
+        "locationLabel": "Location"
+    },
+    "footer": {
+        "backToTop": "Back to top"
+    },
+    "analytics": {
+        "bannerLabel": "Analytics consent",
+        "message": "This site can use Google Analytics to measure visits. It stays off unless you accept.",
+        "privacyPolicy": "Privacy policy",
+        "accept": "Accept",
+        "decline": "Decline",
+        "cookieSettings": "Analytics settings"
+    }
+}
