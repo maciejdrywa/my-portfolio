@@ -7,6 +7,7 @@ import siteData from "@/data/site";
 import { getLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { themeScript } from "@/lib/theme-script";
+import {LightRays} from "@/components/ui/light-rays";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,6 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
+        <LightRays color="gray"/>
         <Navbar />
         {children}
         <Footer />

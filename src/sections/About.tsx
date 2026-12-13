@@ -13,7 +13,7 @@ export default async function About() {
 	return (
 		<section id="about" className="pb-20 md:pb-28 lg:pb-32">
 			<div className="mx-auto w-full max-w-6xl px-5 md:px-8">
-				<div className="flex flex-col gap-6 border-t border-border pt-10 md:pt-12 lg:flex-row lg:gap-12 xl:gap-16">
+				<div className="flex flex-col gap-6 pt-10 md:pt-12 lg:flex-row lg:gap-12 xl:gap-16">
 					{/* Same width as the hero portrait, so the text lines up with the hero text */}
 					<BlurFade inView className="lg:w-[280px] lg:shrink-0 xl:w-[320px]">
 						<h2 className="text-3xl font-semibold tracking-tight text-foreground">{dict.sections.about}</h2>

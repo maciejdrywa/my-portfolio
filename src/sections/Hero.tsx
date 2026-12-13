@@ -2,6 +2,7 @@ import Image from "next/image";
 import siteData from "@/data/site";
 import BackspaceText from "@/components/BackspaceText";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { Floating3DParticles } from "@/components/ui/floating-3d-particles";
 import { BLUR_FADE_DELAY } from "@/lib/animation";
 import { format, getDictionary } from "@/i18n/get-dictionary";
 
@@ -12,7 +13,16 @@ export default async function Hero() {
 	const { prefix, roles, portraitAlt, paragraphs } = (await getDictionary()).hero;
 
 	return (
-		<section id="hero" className="flex min-h-svh items-center">
+		<section id="hero" className="relative isolate flex min-h-svh items-center">
+			{/* Behind the content (isolate keeps the negative z-index inside this section); fades out towards the bottom */}
+			<Floating3DParticles
+				quantity={140}
+				size={2}
+				opacity={0.45}
+				drift={0.12}
+				depth={0.6}
+				className="-z-10 text-muted-foreground [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]"
+			/>
 			<div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8 px-5 md:px-8 lg:flex-row lg:items-center lg:gap-12 xl:gap-16">
 				{photo && (
 					<BlurFade
@@ -27,7 +37,7 @@ export default async function Hero() {
 							loading="eager"
 							fetchPriority="high"
 							sizes="(min-width: 1280px) 320px, (min-width: 1024px) 280px, (min-width: 768px) 240px, (max-width: 360px) 180px, (max-width: 460px) 50vw, 230px"
-							className="block h-auto w-full object-contain [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]"
+							className="block h-auto w-full object-contain [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)] rounded-b-xl"
 						/>
 					</BlurFade>
 				)}

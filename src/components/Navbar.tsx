@@ -18,7 +18,7 @@ export default async function Navbar() {
 	const t = dict.navbar;
 
 	return (
-		<header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+		<header className="fixed inset-x-0 top-0 z-50 border-b border-border blur-in-lg bg-background/75 backdrop-blur-2xl">
 			<div className="mx-auto grid h-16 w-full max-w-6xl grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[1fr_auto_1fr] md:px-8">
 				<a
 					href="#hero"
