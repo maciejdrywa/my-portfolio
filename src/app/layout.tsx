@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/navbar/navbar";
-import { ThemeProvider } from "@/components/theme/theme-provider";
+import Analytics from "@/components/Analytics";
+import { ConsentBanner } from "@/components/ConsentBanner";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import siteData from "@/data/site";
+import { getLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { getAnalyticsConfig } from "@/lib/analytics-config";
+import { getPageTitle } from "@/lib/structured-data";
+import { themeScript } from "@/lib/theme-script";
+import {LightRays} from "@/components/ui/light-rays";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,23 +23,62 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Maciej Drywa",
-  description: "Maciej Drywa portfolio",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const dict = await getDictionary();
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+  const title = getPageTitle();
+
+  return {
+    metadataBase: new URL(siteData.url),
+    title,
+    description: dict.metadata.description,
+    alternates: { canonical: "/" },
+    // No `images` here: the opengraph-image file convention supplies og:image and twitter:image
+    openGraph: {
+      type: "website",
+      url: "/",
+      siteName: siteData.name,
+      title,
+      description: dict.metadata.description,
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: dict.metadata.description,
+    },
+  };
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Without an ID (or in development / on previews) there is no banner, no script and no request to Google
+  const analytics = getAnalyticsConfig();
+  const privacyPolicyUrl = siteData.privacyPolicyUrl;
+  const analyticsTexts = (await getDictionary()).analytics;
+
   return (
     <html
-      lang="en"
-      suppressHydrationWarning
+      lang={await getLocale()}
+      translate="no"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // The theme script adds the "dark" class before React hydrates
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <Navbar />
-          {children}
-        </ThemeProvider>
+        {/* Fades out towards the bottom so the tinted hero background blends into the next section */}
+        <LightRays color="gray" className="[mask-image:linear-gradient(to_bottom,#000_50%,transparent)]" />
+        <Navbar />
+        {children}
+        <Footer showCookieSettings={Boolean(analytics)} />
+        {analytics && privacyPolicyUrl && (
+          <>
+            <Analytics measurementId={analytics.measurementId} debug={analytics.debug} />
+            <ConsentBanner texts={analyticsTexts} privacyPolicyUrl={privacyPolicyUrl} />
+          </>
+        )}
       </body>
     </html>
   );
